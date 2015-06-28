@@ -1,0 +1,192 @@
+# Client
+An IRC Client. Client extends EventEmitter2, so you can use the typical on or once functions with the following events.
+
+## Events
+ - `connect`: *(nick)*</br>
+	When the client successfully connects to the server. (Note: This is not just when the connection is made, but after the 001 welcome reply is received.)
+ - `disconnect`: *()*</br>
+	When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
+ - `error`: *(msg)*</br>
+	When an error occurs. This will disconnect the client and also emit a disconnect event.
+ - `nick`: *(old, new)*</br>
+	When someone changes their nick and is visible in a channel the client is in. Can be the client itself.
+ - `join`: *(chan, nick)*</br>
+	When a user joins any channel the client is in. Can be the client itself.
+ - `join::chan`: *(chan, nick)*</br>
+	When a user joins #chan. The client must be in #chan for this to work. Can be the client itself. If #chan has upper case letters like '#IRCHelp', it will trigger both join::#IRCHelp and join::#irchelp.
+ - `part`: *(chan, nick, reason)*</br>
+	When a user parts any channel the client is in. Can be the client itself.
+ - `part::chan`: *(chan, nick, reason)*</br>
+	When a user parts #chan. See the join::chan event above.
+ - `kick`: *(chan, nick, kicker, reason)*</br>
+	When a user is kicked from a channel the client is in. Reason is optional.
+ - `raw`: *(parsedMsg)*</br>
+	When any raw message is received. parsedMsg will be the object that the irc-message module returns from parsing the message.
+ - `motd`: *(motd)*</br>
+	When the server's motd is received.
+ - `quit`: *(nick, reason)*</br>
+	When someone quits from the server. This will not trigger for the client itself.
+ - `action`: *(from, to, msg)*</br>
+	When someone sends an action in a channel the client is in.
+ - `msg`: *(from, to, msg)*</br>
+	When someone sends a message to the client or a channel the client is in.
+ - `notice`: *(from, to, msg)*</br>
+	When someone sends a notice to the client.
+ - `invite`: *(from, chan)*</br>
+	When someone invites the client to a channel.
+ - `+mode`: *(chan, setter, mode, param)*</br>
+	When the mode is set in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
+ - `-mode`: *(chan, setter, mode, param)*</br>
+	When the mode is removed in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
+ - `+usermode`: *(user, mode, setter)*</br>
+	When the mode is set on a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
+ - `-usermode`: *(user, mode, setter)*</br>
+	When the mode is removed from a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
+ - `timeout`: *(seconds)*</br>
+	When the client times out, this event will be triggered right before disconnecting.
+ - `names`: *(chan)*</br>
+ 	When the client finishes receiving the list of names for a channel. Chan will be '*' if you sent the NAMES command without any channel parameter, as per the RFC. You may access the updated names by getting the channel object from getChannel(chan).
+
+## Options
+### `server`
+`String` The server address to connect to
+### `port`
+`Integer` The port to connect to. Default: 6667
+### `nick`
+`String` The nickname to connect with. Default: NodeIRCClient
+### `username`
+`String` The username to connect with. Default: NodeIRCClient
+### `realname`
+`String` The real name to connect with. Default: NodeIRCClient
+### `channels`
+`Array` The channels to autoconnect to on connect. Default: []
+### `verbose`
+`Boolean` Whether this should output log messages to console or not. Default: false
+### `verboseError`
+`Boolean` Whether this should output error messages to console or not. Default: true
+### `autoNickChange`
+`Boolean` Whether this should try alternate nicks if the given one is taken, or give up and quit. Default: true
+### `autoRejoin`
+`Boolean` Whether this should automatically rejoin channels it was kicked from. Default: false
+### `autoConnect`
+`Boolean` Whether this should automatically connect after being created or not. Default: true
+### `autoSplitMessage`
+`Boolean` Whether this should automatically split outgoing messages. Default: true NOTE: This will split the messages conservatively. Message lengths will be around 400-ish.
+### `messageDelay`
+`Integer` How long to throttle between outgoing messages. Default: 1000
+### `stripColors`
+`Boolean` Strips colors from incoming messages before processing. Default: true
+### `stripStyles`
+`Boolean` Strips styles from incoming messages before processing, like bold and underline. Default: true
+### `reconnectDelay`
+`Integer` Time in milliseconds to wait before trying to reconnect. Default: 5000
+### `autoReconnect`
+`Boolean` Whether this should automatically attempt to reconnect on disconnecting from the server by error. If you explicitly call disconnect(), the client will not attempt to reconnect. This does NOT apply to the connect() retries. Default: true
+### `autoReconnectTries`
+`Integer` The number of attempts to reconnect if autoReconnect is enabled. If this is -1, then the client will try infinitely many times. This does NOT apply to the connect() retries. Default: 3
+### `ssl`
+`Boolean/Object` Whether to use ssl to connect to the server. If ssl is an object, then it is used as the options for ssl connections (See tls.connect in 'tls' node module). Default: false
+### `selfSigned`
+`Boolean` Whether to accept self signed ssl certificates or not. Default: false
+### `certificateExpired`
+`Boolean` Whether to accept expired certificates or not. Default: false
+### `timeout`
+`Integer` Number of milliseconds to wait before timing out. Default: 120000
+
+## Methods
+
+### connect([tries], [cb])
+Connects to the server. Returns a Promise that resolves with the nick on successful connect, and rejects with an Error on connection error.
+
+### disconnect([reason], [cb])
+Disconnects from the server. Returns a Promise that is resolved on successful disconnect.
+
+### forceQuit([reason])
+Immediately disconnects from the server without waiting for the server to acknowledge the QUIT request.
+
+### raw(msg, delay = true)
+Sends a raw message to the server. Automatically appends `\r\n`. If `delay` is false, the message will be sent immediately, skipping the message queue delay from the `messageDelay` option.
+
+### use(plugin)
+Registers `plugin` with this client. (It just calls plugin(client)). Returns the client for chaining.
+
+### isConnected()
+Returns true if this client is connected to and has been accepted by the server.
+
+### verbose([enabled])
+Getter/setter for the option `verbose
+
+### verboseError([enabled])
+Getter/setter for the option `verboseError
+
+### messageDelay([enabled])
+Getter/setter for the option `messageDelay
+
+### autoSplitMessage([enabled])
+Getter/setter for the option `autoSplitMessage
+
+### autoRejoin([enabled])
+Getter/setter for the option `autoRejoin
+
+### isChannel(chan)
+Checks if a string represents a channel, based on the CHANTYPES value from the server's iSupport 005 response. Typically this means it checks if the string starts with a '#'.
+
+### invite(nick, chan)
+Sends an invite to `nick` to join `chan`.
+
+### join(chan, [cb])
+Joins a channel. `chan` can be a String or Array of channels. Returns a Promise that resolves when the channel (or all channels if you provided an Array) has been successfully joined.
+
+### part(chan, [reason], [cb])
+Parts a channel. `chan` can be a String or Array of channels. Returns a Promise that resolves when the channel (or all channels if you provided an Array) has been successfully joined.
+
+### kick(chan, nick, [reason])
+Kicks a user from a channel.
+
+### msg(target, msg)
+Sends a message (PRIVMSG) to the target.
+
+### action(target, msg)
+Sends an action (/me) to the target.
+
+### notice(target, msg)
+Sends a notice to the target.
+
+### nick()
+Returns the client's current nick.
+
+### nick(nick, [cb])
+Changes the client's nick. Returns a Promise that resolves with `{oldNick, newNick}` on successful nick change, and rejects with the server's error reply.
+
+### mode(chan)
+Returns an Array of modes for a channel.
+
+### mode(chan, modeStr)
+Sets a given mode on a hostmask in a channel. `modeStr` is a String of modes and arguments to set for that channel.
+
+### ban(chan, hostmask)
+Sets mode +b on a hostmask in a channel.
+
+### unban(chan, hostmask)
+Sets mode -b on a hostmask in a channel.
+
+### op(chan, user)
+Sets mode +o on a user in a channel.
+
+### deop(chan, user)
+Sets mode -o on a user in a channel.
+
+### voice(chan, user)
+Sets mode +v on a user in a channel.
+
+### devoice(chan, user)
+Sets mode -v on a user in a channel.
+
+### channels()
+Returns an Array of Channel objects of all channels the client is in.
+
+### getChannel(name)
+Returns the Channel object if the client is in that channel.
+
+### isInChannel(name)
+Returns true if client is in the channel.

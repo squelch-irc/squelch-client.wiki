@@ -183,10 +183,10 @@ Sets mode +v on a user in a channel.
 Sets mode -v on a user in a channel.
 
 ### channels()
-Returns an Array of Channel objects of all channels the client is in.
+Returns an Array of [[Channel]] objects of all channels the client is in.
 
 ### getChannel(name)
-Returns the Channel object if the client is in that channel.
+Returns the [[Channel]] object if the client is in that channel.
 
 ### isInChannel(name)
 Returns true if client is in the channel.

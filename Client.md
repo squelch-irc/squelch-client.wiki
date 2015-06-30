@@ -4,50 +4,115 @@ An IRC Client. Client extends EventEmitter2, so you can use the typical on or on
 
 ## Events
 All events (except `error`) have an event argument, the names inside *`{}`* are the properties of that event arg.
- - `connect`: *`{nick}`*</br>
-	When the client successfully connects to the server. (Note: This is not just when the connection is made, but after the 001 welcome reply is received.)
- - `disconnect`:</br>
-	When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
- - `error`: *`(errorMessage)`*</br>
-	When an error occurs. This will disconnect the client and also emit a disconnect event.
- - `nick`: *`{oldNick, newNick}`*</br>
-	When someone changes their nick and is visible in a channel the client is in. Can be the client itself.
- - `join`: *`{chan, nick}`*</br>
-	When a user joins any channel the client is in. Can be the client itself.
- - `join::chan`: *`{chan, nick}`*</br>
-	When a user joins #chan. The client must be in #chan for this to work. Can be the client itself. If #chan has upper case letters like '#IRCHelp', it will trigger both join::#IRCHelp and join::#irchelp.
- - `part`: *`{chan, nick, reason}`*</br>
-	When a user parts any channel the client is in. Can be the client itself.
- - `part::chan`: *`{chan, nick, reason}`*</br>
-	When a user parts #chan. See the join::chan event above.
- - `kick`: *`{chan, nick, kicker, reason}`*</br>
-	When a user is kicked from a channel the client is in. Reason is optional.
- - `raw`: *`{raw, tags, prefix, command, params}`*</br>
-	When any raw message is received. parsedMsg will be the object that the irc-message module returns from parsing the message.
- - `motd`: *`{motd}`*</br>
-	When the server's motd is received.
- - `quit`: *`{nick, reason}`*</br>
-	When someone quits from the server. This will not trigger for the client itself.
- - `action`: *`{from, to, msg}`*</br>
-	When someone sends an action in a channel the client is in.
- - `msg`: *`{from, to, msg}`*</br>
-	When someone sends a message to the client or a channel the client is in.
- - `notice`: *`{from, to, msg}`*</br>
-	When someone sends a notice to the client.
- - `invite`: *`{from, chan}`*</br>
-	When someone invites the client to a channel.
- - `+mode`: *`{chan, setter, mode, param}`*</br>
-	When the mode is set in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
- - `-mode`: *`{chan, setter, mode, param}`*</br>
-	When the mode is removed in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
- - `+usermode`: *`{user, mode, setter}`*</br>
-	When the mode is set on a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
- - `-usermode`: *`{user, mode, setter}`*</br>
-	When the mode is removed from a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
- - `timeout`: *`{seconds}`*</br>
-	When the client times out, this event will be triggered right before disconnecting.
- - `names`: *`{chan}`*</br>
- 	When the client finishes receiving the list of names for a channel. Chan will be '*' if you sent the NAMES command without any channel parameter, as per the RFC. You may access the updated names by getting the channel object from getChannel(e.chan).
+
+### `connect`
+Event Properties: `nick`
+
+When the client successfully connects to the server. (Note: This is not just when the connection is made, but after the 001 welcome reply is received.)
+
+### `disconnect`
+
+When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
+
+### `error`
+NOTE: This event only returns the message of the error, not an object.
+
+When an error occurs. This will disconnect the client and also emit a disconnect event.
+
+### `nick`
+Event Properties: `oldNick, newNick`
+
+When someone changes their nick and is visible in a channel the client is in. Can be the client itself.
+
+### `join`
+Event Properties: `chan, nick`
+
+When a user joins any channel the client is in. Can be the client itself.
+
+### `join::chan`
+Event Properties: `chan, nick`
+
+When a user joins #chan. The client must be in #chan for this to work. Can be the client itself. If #chan has upper case letters like '#IRCHelp', it will trigger both join::#IRCHelp and join::#irchelp.
+
+### `part`
+Event Properties: `chan, nick, reason`
+
+When a user parts any channel the client is in. Can be the client itself.
+
+### `part::chan`
+Event Properties: `chan, nick, reason`
+
+When a user parts #chan. See the join::chan event above.
+
+### `kick`
+Event Properties: `chan, nick, kicker, reason`
+
+When a user is kicked from a channel the client is in. Reason is optional.
+
+### `raw`
+Event Properties: `raw, tags, prefix, command, params`
+
+When any raw message is received. parsedMsg will be the object that the irc-message module returns from parsing the message.
+
+### `motd`
+Event Properties: `motd`
+
+When the server's motd is received.
+
+### `quit`
+Event Properties: `nick, reason`
+
+When someone quits from the server. This will not trigger for the client itself.
+
+### `action`
+Event Properties: `from, to, msg`
+
+When someone sends an action in a channel the client is in.
+
+### `msg`
+Event Properties: `from, to, msg`
+
+When someone sends a message to the client or a channel the client is in.
+
+### `notice`
+Event Properties: `from, to, msg`
+
+When someone sends a notice to the client.
+
+### `invite`
+Event Properties: `from, chan`
+
+When someone invites the client to a channel.
+
+### `+mode`
+Event Properties: `chan, setter, mode, param`
+
+When the mode is set in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
+
+### `-mode`
+Event Properties: `chan, setter, mode, param`
+
+When the mode is removed in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
+
+### `+usermode`
+Event Properties: `user, mode, setter`
+
+When the mode is set on a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
+
+### `-usermode`
+Event Properties: `user, mode, setter`
+
+When the mode is removed from a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
+
+### `timeout`
+Event Properties: `seconds`
+
+When the client times out, this event will be triggered right before disconnecting.
+
+### `names`
+Event Properties: `chan`
+
+When the client finishes receiving the list of names for a channel. Chan will be '*' if you sent the NAMES command without any channel parameter, as per the RFC. You may access the updated names by getting the channel object from getChannel(e.chan).
 
 ## Options
 ### `server`

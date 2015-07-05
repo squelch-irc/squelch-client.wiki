@@ -3,7 +3,7 @@
 An IRC Client. Client extends EventEmitter2, so you can use the typical on or once functions with the following events.
 
 ## Events
-All events (except `error`) have an event argument, the names inside *`{}`* are the properties of that event arg.
+All events have an event argument, the names inside *`{}`* are the properties of that event arg.
 
 ### `connect`
 Event Properties: `nick`
@@ -15,7 +15,7 @@ When the client successfully connects to the server. (Note: This is not just whe
 When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
 
 ### `error`
-NOTE: This event only returns the message of the error, not an object.
+Event Properties: `raw, tags, prefix, command, params`
 
 When an error occurs. This will disconnect the client and also emit a disconnect event.
 

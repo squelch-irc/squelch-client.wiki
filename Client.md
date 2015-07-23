@@ -255,5 +255,5 @@ Returns an Array of [[Channel]] objects of all channels the client is in.
 ### getChannel(name)
 Returns the [[Channel]] object if the client is in that channel.
 
-### isInChannel(name)
-Returns true if client is in the channel.
+### isInChannel(name, [nick])
+Returns true if `nick` is in the channel `name`. Nick defaults to the client's nick.

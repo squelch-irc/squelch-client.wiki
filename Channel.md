@@ -33,6 +33,12 @@ Returns a list of all users in this channel that are voices.
 ### normalUsers()
 Returns a list of all users in this channel that have no special status.
 
+### contains(nick)
+Returns true if `nick` is in the channel.
+
+### getStatus(nick)
+Returns the status symbol of `nick` in the channel (`@` for op, `+` for voice, empty string for normal, undefined if user isn't in the channel).
+
 ## Convenience Methods
 The following are convenience methods that apply only to this channel. See [[Client]] for full documentation.
 

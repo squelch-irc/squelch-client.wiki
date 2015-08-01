@@ -29,20 +29,10 @@ Event Properties: `chan, nick`
 
 When a user joins any channel the client is in. Can be the client itself.
 
-### `join::chan`
-Event Properties: `chan, nick`
-
-When a user joins #chan. The client must be in #chan for this to work. Can be the client itself. If #chan has upper case letters like '#IRCHelp', it will trigger both join::#IRCHelp and join::#irchelp.
-
 ### `part`
 Event Properties: `chan, nick, reason`
 
 When a user parts any channel the client is in. Can be the client itself.
-
-### `part::chan`
-Event Properties: `chan, nick, reason`
-
-When a user parts #chan. See the join::chan event above.
 
 ### `kick`
 Event Properties: `chan, nick, kicker, reason`

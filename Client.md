@@ -104,6 +104,16 @@ Event Properties: `chan`
 
 When the client finishes receiving the list of names for a channel. Chan will be '*' if you sent the NAMES command without any channel parameter, as per the RFC. You may access the updated names by getting the channel object from getChannel(e.chan).
 
+### `topic`
+Event Properties: `chan`, `topic`
+
+When the client receives the topic for a channel. If a RPL_NOTOPIC is received, then `topic` will be empty.
+
+### `topicwho`
+Event Properties: `chan`, `hostmask`, `time`
+
+When the client receives information on who set the channel topic and when. `time` is a Date.
+
 ## Options
 ### `server`
 `String` The server address to connect to

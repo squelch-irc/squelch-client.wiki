@@ -74,25 +74,35 @@ Event Properties: `from, chan`
 
 When someone invites the client to a channel.
 
-### `+mode`
-Event Properties: `chan, setter, mode, param`
+### `mode`
+Event Properties: `chan, sender, mode`
 
-When the mode is set in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
+When the mode is set on a channel. The `mode` parameter contains the entire mode string that was set by the sender. This is useful if you don't care what the modes actually are, but want to display the event anyway (or if you want to parse it yourself).
+
+### `+mode`
+Event Properties: `chan, sender, mode, param`
+
+When the mode is set in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `-mode`
-Event Properties: `chan, setter, mode, param`
+Event Properties: `chan, sender, mode, param`
 
-When the mode is removed in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The setter can be a nick or the server.
+When the mode is removed in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
+
+### `usermode`
+Event Properties: `user, sender, mode`
+
+When the mode is set on a user. The `mode` parameter contains the entire mode string that was set by the sender. This is useful if you don't care what the modes actually are, but want to display the event anyway (or if you want to parse it yourself).
 
 ### `+usermode`
-Event Properties: `user, mode, setter`
+Event Properties: `user, mode, sender`
 
-When the mode is set on a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
+When the mode is set on a user. The mode parameter will only be a single mode. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `-usermode`
-Event Properties: `user, mode, setter`
+Event Properties: `user, mode, sender`
 
-When the mode is removed from a user. The mode parameter will only be a single mode. The setter can be a nick or the server.
+When the mode is removed from a user. The mode parameter will only be a single mode. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `timeout`
 Event Properties: `seconds`

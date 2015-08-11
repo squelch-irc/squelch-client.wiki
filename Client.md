@@ -187,6 +187,14 @@ Sends a raw message to the server. Automatically appends `\r\n`. If `delay` is f
 ### use(plugin)
 Registers `plugin` with this client. (It just calls plugin(client)). Returns the client for chaining.
 
+**NOTE:** Typically, you'll want your plugin to handle events before any other listeners on the client. EX: the core channel plugin needs to update nicknames on the nick event so other listeners will have updated data by the time they are called. To accomplish this, you must use the internal EventEmitter in the Client:
+
+```javascript
+client._.internalEmitter.on('nick', function(/*args...*/){/*code*/});
+```
+
+Another important thing to note is that you cannot use `this` to refer to the Client when in a listener for `internalEmitter`.
+
 ### isConnected()
 Returns true if this client is connected to and has been accepted by the server.
 

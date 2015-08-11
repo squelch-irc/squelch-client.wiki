@@ -20,24 +20,24 @@ Event Properties: `raw, tags, prefix, command, params`
 When an error occurs. This will disconnect the client and also emit a disconnect event.
 
 ### `nick`
-Event Properties: `oldNick, newNick`
+Event Properties: `oldNick, newNick, me`
 
-When someone changes their nick and is visible in a channel the client is in. Can be the client itself.
+When someone changes their nick and is visible in a channel the client is in. Can be the client itself. If it is the client, `me` will be true.
 
 ### `join`
-Event Properties: `chan, nick`
+Event Properties: `chan, nick, me`
 
-When a user joins any channel the client is in. Can be the client itself.
+When a user joins any channel the client is in. Can be the client itself. If it is the client, `me` will be true.
 
 ### `part`
-Event Properties: `chan, nick, reason`
+Event Properties: `chan, nick, reason, me`
 
-When a user parts any channel the client is in. Can be the client itself.
+When a user parts any channel the client is in. Can be the client itself. If it is the client, `me` will be true.
 
 ### `kick`
-Event Properties: `chan, nick, kicker, reason`
+Event Properties: `chan, nick, kicker, reason, me`
 
-When a user is kicked from a channel the client is in. Reason is optional.
+When a user is kicked from a channel the client is in. Reason is optional. If it is the client, `me` will be true.
 
 ### `raw`
 Event Properties: `raw, tags, prefix, command, params`

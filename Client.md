@@ -135,6 +135,8 @@ When the client receives information on who set the channel topic and when. `tim
 `String` The username to connect with. Default: NodeIRCClient
 ### `realname`
 `String` The real name to connect with. Default: NodeIRCClient
+### `password`
+`String` The server password to connect with. Default: *none*
 ### `channels`
 `Array` The channels to autoconnect to on connect. Default: []
 ### `verbose`

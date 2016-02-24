@@ -218,6 +218,9 @@ Getter/setter for the option `autoRejoin
 ### isChannel(chan)
 Checks if a string represents a channel, based on the CHANTYPES value from the server's iSupport 005 response. Typically this means it checks if the string starts with a '#'.
 
+### modeToPrefix(mode)
+Returns the prefix the server has configured for the given mode character. For example, `modeToPrefix('o')` will return `@` in virtually all servers.
+
 ### invite(nick, chan)
 Sends an invite to `nick` to join `chan`.
 

@@ -6,13 +6,28 @@ An IRC Client. Client extends EventEmitter2, so you can use the typical on or on
 All events have an event argument. The properties listed are properties of that object.
 
 ### `connect`
-Event Properties: `nick`
+Event Properties: `nick, server, port`
 
 When the client successfully connects to the server. (Note: This is not just when the connection is made, but after the 001 welcome reply is received.)
 
 ### `disconnect`
 
 When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
+
+### `connecting`
+Event Properties: `server, port`
+
+When the client is attempts to make a socket connection to the server.
+
+### `reconnecting`
+Event Properties: `server, port, delay, triesLeft`
+
+When the client decides to reconnect to the server after a delay. This event is triggered before the delay (so a `connecting` event will occur in `delay` milliseconds after this event).
+
+### `connection-established`
+Event Properties: `server, port`
+
+When the client has established a socket connection to the server, but hasn't yet been accepted/welcomed by the IRC server.
 
 ### `error`
 Event Properties: `raw, tags, prefix, command, params`

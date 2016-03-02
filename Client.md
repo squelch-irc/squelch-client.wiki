@@ -50,9 +50,9 @@ Event Properties: `motd`
 When the server's motd is received.
 
 ### `quit`
-Event Properties: `nick, reason`
+Event Properties: `nick, reason, channels`
 
-When someone quits from the server. This will not trigger for the client itself.
+When someone quits from the server. This will not trigger for the client itself. `channels` contains the channels that we knew the user was in (the channels that the user was in that the client was also in).
 
 ### `action`
 Event Properties: `from, to, msg`

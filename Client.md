@@ -186,6 +186,8 @@ When the client receives information on who set the channel topic and when. `tim
 `Boolean` Whether to accept expired certificates or not. Default: false
 ### `timeout`
 `Integer` Number of milliseconds to wait before timing out. Default: 120000
+### `triggerEventForOwnMessages`
+`Boolean` Whether to trigger the `msg`, `action`, or `notice` events when `client.msg()`, `client.action()`, or `client.notice()` are called. If `autoSplitMessage` is enabled, it will trigger a separate event for every line. Default: false
 
 ## Methods
 
@@ -216,19 +218,22 @@ Another important thing to note is that you cannot use `this` to refer to the Cl
 Returns true if this client is connected to and has been accepted by the server.
 
 ### verbose([enabled])
-Getter/setter for the option `verbose
+Getter/setter for the option `verbose`
 
 ### verboseError([enabled])
-Getter/setter for the option `verboseError
+Getter/setter for the option `verboseError`
 
 ### messageDelay([enabled])
-Getter/setter for the option `messageDelay
+Getter/setter for the option `messageDelay`
 
 ### autoSplitMessage([enabled])
-Getter/setter for the option `autoSplitMessage
+Getter/setter for the option `autoSplitMessage`
 
 ### autoRejoin([enabled])
-Getter/setter for the option `autoRejoin
+Getter/setter for the option `autoRejoin`
+
+### triggerEventForOwnMessages([enabled])
+Getter/setter for the option `triggerEventForOwnMessages`
 
 ### isChannel(chan)
 Checks if a string represents a channel, based on the CHANTYPES value from the server's iSupport 005 response. Typically this means it checks if the string starts with a '#'.

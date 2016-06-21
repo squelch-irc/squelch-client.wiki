@@ -2,6 +2,8 @@
 # Client
 An IRC Client. Client extends EventEmitter2, so you can use the typical on or once functions with the following events.
 
+To track currently joined channel data like users and user status, use the [[Channel]] plugin.
+
 ## Events
 All events have an event argument. The properties listed are properties of that object.
 

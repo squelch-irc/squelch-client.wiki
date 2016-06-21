@@ -281,16 +281,16 @@ Sets mode +b on a hostmask in a channel.
 Sets mode -b on a hostmask in a channel.
 
 ### op(chan, user)
-Sets mode +o on a user in a channel.
+Sets mode +o on a user in a channel. `user` can be an array of users.
 
 ### deop(chan, user)
-Sets mode -o on a user in a channel.
+Sets mode -o on a user in a channel. `user` can be an array of users.
 
 ### voice(chan, user)
-Sets mode +v on a user in a channel.
+Sets mode +v on a user in a channel. `user` can be an array of users.
 
 ### devoice(chan, user)
-Sets mode -v on a user in a channel.
+Sets mode -v on a user in a channel. `user` can be an array of users.
 
 ### channels()
 Returns an Array of [[Channel]] objects of all channels the client is in.

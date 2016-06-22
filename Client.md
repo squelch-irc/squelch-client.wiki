@@ -2,8 +2,6 @@
 # Client
 An IRC Client. Client extends EventEmitter2, so you can use the typical on or once functions with the following events.
 
-To track currently joined channel data like users and user status, use the [[Channel]] plugin.
-
 ## Events
 All events have an event argument. The properties listed are properties of that object.
 
@@ -270,6 +268,9 @@ Returns the client's current nick.
 ### nick(nick, [cb])
 Changes the client's nick. Returns a Promise that resolves with `{oldNick, newNick}` on successful nick change, and rejects with the server's error reply.
 
+### mode(chan)
+Returns an Array of modes for a channel.
+
 ### mode(chan, modeStr)
 Sets a given mode on a hostmask in a channel. `modeStr` is a String of modes and arguments to set for that channel.
 
@@ -290,3 +291,12 @@ Sets mode +v on a user in a channel. `user` can be an array of users.
 
 ### devoice(chan, user)
 Sets mode -v on a user in a channel. `user` can be an array of users.
+
+### channels()
+Returns an Array of [[Channel]] objects of all channels the client is in.
+
+### getChannel(name)
+Returns the [[Channel]] object if the client is in that channel.
+
+### isInChannel(name, [nick])
+Returns true if `nick` is in the channel `name`. Nick defaults to the client's nick.

@@ -1,30 +1,3 @@
-In order to track channel info like what channels the client is currently in, the users in those channels, the status of those users (like op/voice), you need to use the channel plugin. You can enable it like so:
-
-```coffeescript
-require 'squelch-client'
-client = new Client opts
-client.use(require('squelch-client/plugins/channel')())
-```
-
-Doing so will enable the following methods:
-
-# Client
-The channel plugin will enable the following to the Client.
-
-## Methods
-
-### channels()
-Returns an Array of [Channel](#channel) objects of all channels the client is in.
-
-### getChannel(name)
-Returns the [Channel](#channel) object if the client is in that channel.
-
-### isInChannel(name, [nick])
-Returns true if `nick` is in the channel `name`. Nick defaults to the client's nick.
-
-### mode(chan)
-Returns an Array of modes for a channel.
-
 # Channel
 An object containing some information about an IRC channel, and also some convenience methods.
 

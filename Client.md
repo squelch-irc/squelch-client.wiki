@@ -1,4 +1,3 @@
-
 # Client
 An IRC Client. Client extends EventEmitter2, so you can use the typical on or once functions with the following events.
 
@@ -6,7 +5,7 @@ An IRC Client. Client extends EventEmitter2, so you can use the typical on or on
 All events have an event argument. The properties listed are properties of that object.
 
 ### `connect`
-Event Properties: `nick, server, port`
+Event Properties: `{nick, server, port}`
 
 When the client successfully connects to the server. (Note: This is not just when the connection is made, but after the 001 welcome reply is received.)
 
@@ -15,127 +14,127 @@ When the client successfully connects to the server. (Note: This is not just whe
 When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
 
 ### `connecting`
-Event Properties: `server, port`
+Event Properties: `{server, port}`
 
 When the client is attempts to make a socket connection to the server.
 
 ### `reconnecting`
-Event Properties: `server, port, delay, triesLeft`
+Event Properties: `{server, port, delay, triesLeft}`
 
 When the client decides to reconnect to the server after a delay. This event is triggered before the delay (so a `connecting` event will occur in `delay` milliseconds after this event).
 
 ### `connection-established`
-Event Properties: `server, port`
+Event Properties: `{server, port}`
 
 When the client has established a socket connection to the server, but hasn't yet been accepted/welcomed by the IRC server.
 
 ### `error`
-Event Properties: `raw, tags, prefix, command, params`
+Event Properties: `{raw, tags, prefix, command, params}`
 
 When an error occurs. This will disconnect the client and also emit a disconnect event.
 
 ### `nick`
-Event Properties: `oldNick, newNick, me`
+Event Properties: `{oldNick, newNick, me}`
 
 When someone changes their nick and is visible in a channel the client is in. Can be the client itself. If it is the client, `me` will be true.
 
 ### `join`
-Event Properties: `chan, nick, me`
+Event Properties: `{chan, nick, me}`
 
 When a user joins any channel the client is in. Can be the client itself. If it is the client, `me` will be true.
 
 ### `part`
-Event Properties: `chan, nick, reason, me`
+Event Properties: `{chan, nick, reason, me}`
 
 When a user parts any channel the client is in. Can be the client itself. If it is the client, `me` will be true.
 
 ### `kick`
-Event Properties: `chan, nick, kicker, reason, me`
+Event Properties: `{chan, nick, kicker, reason, me}`
 
 When a user is kicked from a channel the client is in. Reason is optional. If it is the client, `me` will be true.
 
 ### `raw`
-Event Properties: `raw, tags, prefix, command, params`
+Event Properties: `{raw, tags, prefix, command, params}`
 
 When any raw message is received. parsedMsg will be the object that the irc-message module returns from parsing the message.
 
 ### `motd`
-Event Properties: `motd`
+Event Properties: `{motd}`
 
 When the server's motd is received.
 
 ### `quit`
-Event Properties: `nick, reason, channels`
+Event Properties: `{nick, reason, channels}`
 
 When someone quits from the server. This will not trigger for the client itself. `channels` contains the channels that we knew the user was in (the channels that the user was in that the client was also in).
 
 ### `action`
-Event Properties: `from, to, msg`
+Event Properties: `{from, to, msg}`
 
 When someone sends an action in a channel the client is in.
 
 ### `msg`
-Event Properties: `from, to, msg`
+Event Properties: `{from, to, msg}`
 
 When someone sends a message to the client or a channel the client is in.
 
 ### `notice`
-Event Properties: `from, to, msg`
+Event Properties: `{from, to, msg}`
 
 When someone sends a notice to the client.
 
 ### `invite`
-Event Properties: `from, chan`
+Event Properties: `{from, chan}`
 
 When someone invites the client to a channel.
 
 ### `mode`
-Event Properties: `chan, sender, mode`
+Event Properties: `{chan, sender, mode}`
 
 When the mode is set on a channel. The `mode` parameter contains the entire mode string that was set by the sender. This is useful if you don't care what the modes actually are, but want to display the event anyway (or if you want to parse it yourself).
 
 ### `+mode`
-Event Properties: `chan, sender, mode, param`
+Event Properties: `{chan, sender, mode, param}`
 
 When the mode is set in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `-mode`
-Event Properties: `chan, sender, mode, param`
+Event Properties: `{chan, sender, mode, param}`
 
 When the mode is removed in a channel. The mode parameter will only be a single mode. Param is optional, depending on the mode letter. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `usermode`
-Event Properties: `user, sender, mode`
+Event Properties: `{user, sender, mode}`
 
 When the mode is set on a user. The `mode` parameter contains the entire mode string that was set by the sender. This is useful if you don't care what the modes actually are, but want to display the event anyway (or if you want to parse it yourself).
 
 ### `+usermode`
-Event Properties: `user, mode, sender`
+Event Properties: `{user, mode, sender}`
 
 When the mode is set on a user. The mode parameter will only be a single mode. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `-usermode`
-Event Properties: `user, mode, sender`
+Event Properties: `{user, mode, sender}`
 
 When the mode is removed from a user. The mode parameter will only be a single mode. The sender can be a nick or the server. This is useful if you wish to handle new modes individually.
 
 ### `timeout`
-Event Properties: `seconds`
+Event Properties: `{seconds}`
 
 When the client times out, this event will be triggered right before disconnecting.
 
 ### `names`
-Event Properties: `chan`
+Event Properties: `{chan}`
 
 When the client finishes receiving the list of names for a channel. Chan will be '*' if you sent the NAMES command without any channel parameter, as per the RFC. You may access the updated names by getting the channel object from getChannel(e.chan).
 
 ### `topic`
-Event Properties: `chan`, `topic`
+Event Properties: `{chan, topic}`
 
 When the client receives the topic for a channel. If a RPL_NOTOPIC is received, then `topic` will be empty.
 
 ### `topicwho`
-Event Properties: `chan`, `hostmask`, `time`
+Event Properties: `{chan, hostmask, time}`
 
 When the client receives information on who set the channel topic and when. `time` is a Date.
 

@@ -300,3 +300,9 @@ Returns the [[Channel]] object if the client is in that channel.
 
 ### isInChannel(name, [nick])
 Returns true if `nick` is in the channel `name`. Nick defaults to the client's nick.
+
+### topic(chan)
+Get the topic for `chan`.
+
+### topic(chan, topic)
+Set the topic for `chan` to `topic`.

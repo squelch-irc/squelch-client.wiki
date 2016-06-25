@@ -10,6 +10,7 @@ Event Properties: `{nick, server, port}`
 When the client successfully connects to the server. (Note: This is not just when the connection is made, but after the 001 welcome reply is received.)
 
 ### `disconnect`
+Event Properties: `{reason}`
 
 When the client is disconnected from the server. This happens either by error or by explicitly calling the disconnect function. If the client is explicitly disconnected, then there will NOT be an error event emitted.
 
@@ -215,6 +216,9 @@ Another important thing to note is that you cannot use `this` to refer to the Cl
 
 ### isConnected()
 Returns true if this client is connected to and has been accepted by the server.
+
+### isConnecting()
+Returns true if a connection has been initiated by `connect()`, but the server hasn't accepted us yet.
 
 ### verbose([enabled])
 Getter/setter for the option `verbose`

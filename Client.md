@@ -65,9 +65,9 @@ Event Properties: `{motd}`
 When the server's motd is received.
 
 ### `quit`
-Event Properties: `{nick, reason, channels}`
+Event Properties: `{nick, reason}`
 
-When someone quits from the server. This will not trigger for the client itself. `channels` contains the channels that we knew the user was in (the channels that the user was in that the client was also in).
+When someone quits from the server. This will not trigger for the client itself.
 
 ### `action`
 Event Properties: `{from, to, msg}`
@@ -295,17 +295,8 @@ Sets mode +v on a user in a channel. `user` can be an array of users.
 ### devoice(chan, user)
 Sets mode -v on a user in a channel. `user` can be an array of users.
 
-### channels()
-Returns an Array of [[Channel]] objects of all channels the client is in.
-
-### getChannel(name)
-Returns the [[Channel]] object if the client is in that channel.
-
-### isInChannel(name, [nick])
-Returns true if `nick` is in the channel `name`. Nick defaults to the client's nick.
-
 ### topic(chan)
-Get the topic for `chan`.
+Sends a request to get the topic in `chan`. Listen for the `topic` event to get the answer.
 
 ### topic(chan, topic)
 Set the topic for `chan` to `topic`.
